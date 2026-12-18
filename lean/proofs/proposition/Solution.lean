@@ -48,7 +48,7 @@ private theorem increments_agree (v : GrinbergMao.Vertex K m) :
   | cons next rest ih =>
     exact congrArg (List.cons (first⁻¹ * next)) (ih next)
 
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro G groupG finiteG K closed m
   obtain ⟨e, he, _⟩ := result (K := K) closed m
   let f : GrinbergMao.TwistedClasses closed m ≃ GrinbergMao.CyclicClasses K m :=
