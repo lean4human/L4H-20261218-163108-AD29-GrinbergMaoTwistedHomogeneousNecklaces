@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "3935805b5a6a0f392ce95fa0d3888e991dc06ff276d1e7b91fecdef9d4945e88",
       "source": {
-        "revision": "0963612a009f21ecd1d9ca7c8eb2b78077dfa5af",
+        "revision": "6911be36a7f61a242bb0723265978e1bd8bf25a2",
         "path": "README.md",
-        "sha256": "96065e3173fddf2b0927c0e18a5327078d3a1e6ecde7ea93656d1c061ed7812f",
+        "sha256": "6950583b033f249125659c0a1c00b0e4261bf27aa2e73a19e466135e0a2051a3",
         "authors": [
           "Darij Grinberg",
           "Peter Mao"
