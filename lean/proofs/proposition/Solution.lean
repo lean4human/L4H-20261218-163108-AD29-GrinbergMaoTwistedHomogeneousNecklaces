@@ -38,7 +38,15 @@ private def twistedClassEquiv (closed : GrinbergMao.ConjClosed K) (m : ℕ) :
 
 private theorem increments_agree (v : GrinbergMao.Vertex K m) :
     GrinbergMao.increments v = increments (toUpstream v) := by
-  rfl
+  unfold GrinbergMao.increments increments
+  dsimp only [toUpstream]
+  generalize v.twist * v.first = terminal
+  generalize v.first = first
+  generalize v.rest = rest
+  induction rest generalizing first with
+  | nil => rfl
+  | cons next rest ih =>
+    exact congrArg (List.cons (first⁻¹ * next)) (ih next)
 
 theorem wishpool_solution : wishpool_target_prop.{u} := by
   intro G groupG finiteG K closed m
