@@ -32,3 +32,42 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     Let $G$ be any finite group with identity $1$, let $n\ge 1$ be an integer, and let $K\subseteq G$ be any conjugation-closed subset, meaning $ghg^{-1}\in K$ for every $g\in G$ and $h\in K$. The group is allowed to be nonabelian, and the subset may be empty.
+
+## Source attribution
+
+Authors: Darij Grinberg, Peter Mao
+
+Location: arXiv:2405.08937v4, Section 8, final paragraph, printed page 24; Section 7, Theorem 7.1 and the adjacent-increment bijection, printed pages 15–22.
+
+Grinberg and Mao posed the generalization question in Section 8 and proved the original identity-product bijection in Section 7. Trureturing supplies the twisted-vertex construction and the representative-level unique equivalence in the pinned TwistedNecklaces result. That theorem covers all groups. This target records the finite-group scope of the original question.
+
+Previous manuscript commit: `0963612a009f21ecd1d9ca7c8eb2b78077dfa5af`
+
+## 中文题名
+
+格林伯格与毛的 K 乘积项链与扭曲齐次项链之间的双射
+
+## 中文题面
+
+Grinberg 与 Mao 询问，齐次项链与单位乘积项链之间的相邻增量双射，是否可以推广到乘积属于某个共轭封闭子集的项链。证明下面这一具体推广。
+
+一个扭曲顶点代表元为 $(b_0,\ldots,b_{n-1};h)$，其中 $b_i\in G$ 且 $h\in K$。约定末端顶点 $b_n=hb_0$。定义扭曲齐次类为由下列两种操作生成的等价关系的等价类。
+
+- 对任意 $g\in G$ 作同步左平移，将代表元变为 $(gb_0,\ldots,gb_{n-1};ghg^{-1})$。
+- 向左移动一位，将代表元变为 $(b_1,\ldots,b_{n-1},hb_0;h)$。当 $n=1$ 时，这表示 $(b_0;h)\mapsto(hb_0;h)$。
+
+K 乘积项链是满足完整有序乘积条件 $a_1a_2\cdots a_n\in K$ 的词 $(a_1,\ldots,a_n)\in G^n$ 的循环移位等价类。
+
+证明存在从扭曲齐次类到 K 乘积项链的双射，并且对每一个代表元，该双射均将 $(b_0,\ldots,b_{n-1};h)$ 的等价类映为下列有序相邻增量词的循环移位等价类
+
+$$\bigl(b_{i-1}^{-1}b_i\bigr)_{i=1}^{n},\qquad b_n=hb_0.$$
+
+特别地，词的最后一个字母为 $b_{n-1}^{-1}hb_0$。证明满足上述指定的代表元映射规则的双射是唯一的。当 $K=\{1\}$ 时，扭曲参数必为 $1$，两种操作变为通常的同步左平移与循环移位，映射规则恢复第 7 节的双射。这一构造给出了原作者开放式提问的一种解答。
+
+## 中文假设
+
+设 $G$ 为任意有限群，单位元为 $1$，$n\ge 1$ 为整数，并设 $K\subseteq G$ 为任意共轭封闭子集，即对每个 $g\in G$ 和 $h\in K$，均有 $ghg^{-1}\in K$。群可以是非交换群，子集也可以为空。
+
+## 中文来源说明
+
+Darij Grinberg 与 Peter Mao，《Necklaces over a Group with Identity Product》，arXiv:2405.08937v4（2026 年 8 月 4 日），第 8 节第 24 页末段。原双射见第 7 节定理 7.1 及其证明，第 15–22 页。
