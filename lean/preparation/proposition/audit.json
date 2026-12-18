@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the tail is empty and the word has one letter. There is no predecessor for n=0, so no empty word enters this construction.",
+      "clause": "positive-length-finite-group",
+      "conclusion": "The equivalence is required separately for every finite group, every conjugation-closed set and every length m+1.",
+      "definitions": "A list with one distinguished first vertex and m remaining vertices has total length m+1, the length recorded for the target word.",
+      "dependencies": "Finiteness pins the paper’s domain. Associativity, inverses and conjugation closure suffice algebraically for the ordered forward map and its inverse.",
+      "hypotheses": "The structure requires only Group G, Finite G and the predicate that all conjugates of each h in K stay in K.",
+      "nonvacuity": "For any n and h in K, set every vertex to 1. Its word is n−1 copies of 1 followed by h, so both representative types are inhabited.",
+      "quantifiers": "Every positive integer n has exactly one predecessor m in ℕ. The group and set of twists are chosen before m and before the equivalence.",
+      "scope_and_credit": "The positive finite-group context comes from §7 and the §8 question. The pinned Trureturing theorem uses m+1 and proves the same equivalence for every group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 a single first vertex b₀ remains, and the computed endpoint is hb₀. Thus even a one-letter word retains the twist.",
+      "clause": "twisted-vertex",
+      "conclusion": "Every displayed tuple with that length and h in K gives a representative, and reading the fields recovers precisely that tuple.",
+      "definitions": "The Vertex fields store the n vertices and twist. Its additional endpoint is computed as h times the first vertex when forming increments.",
+      "dependencies": "Increments consume h through the endpoint hb₀, so the final word letter depends on the stored twist even when every actual vertex is fixed.",
+      "hypotheses": "The tail length is fixed to m. Membership applies to the chosen twist h while the vertices range over the whole group.",
+      "nonvacuity": "In S₃, take s=(12), t=(23), h=st and K the class of three-cycles. The length-two tuple (1,s;st) meets the hypotheses with 1 outside K.",
+      "quantifiers": "Each representative independently chooses a first vertex, m arbitrary tail vertices and one h in K for its twist.",
+      "scope_and_credit": "The tuple with an additional twisted endpoint is the specialization of the open question supplied by the pinned TwistedNecklaces construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the translated single increment is (gb₀)⁻¹(g h g⁻¹)(gb₀)=b₀⁻¹ h b₀. If h=1 its conjugate remains 1.",
+      "clause": "common-left-translation",
+      "conclusion": "For any consecutive vertices b,c, including the computed endpoint, (gb)⁻¹(gc)=b⁻¹c. Therefore translation fixes the full ordered increment word.",
+      "definitions": "The first and rest are multiplied on the left by g, and the new twist is g h g⁻¹. Consequently the new endpoint is g(hb₀).",
+      "dependencies": "Conjugating h ensures that the terminal vertex transforms by the same left multiplication as all other vertices. Cancellation of g⁻¹g then preserves each increment.",
+      "hypotheses": "The conjugation-closure witness supplies g h g⁻¹ in K, and list mapping preserves the number of tail vertices.",
+      "nonvacuity": "For the S₃ tuple (1,s;st), translating by s changes its twist from st to ts and changes the first vertex to s, yet the increments remain (s,t).",
+      "quantifiers": "For each g in G and each representative v, one generating step applies g to all vertices and conjugates the same twist.",
+      "scope_and_credit": "Section 7 uses common left multiplication with h=1. Conjugated translation in the broader vertex model is implemented in the pinned Trureturing source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the new first vertex is hb₀ and the next endpoint is h²b₀. The sole increment is (hb₀)⁻¹(h²b₀)=b₀⁻¹hb₀.",
+      "clause": "twisted-left-shift",
+      "conclusion": "For n>1 the new final increment is (hb₀)⁻¹(hb₁)=b₀⁻¹b₁, with all other increments taken in original order from the second through the nth.",
+      "definitions": "Append hb₀ to the old tail, take the head and tail of that resulting nonempty list, and keep the twist h.",
+      "dependencies": "The shift generator descends to cyclic word classes by single-step rotation. Iterating n shifts translates the original vertices by h and leaves h fixed.",
+      "hypotheses": "Appending one element to a tail of length m gives length m+1. The unchanged twist h supplies its original proof of membership in K.",
+      "nonvacuity": "For (1,s;st) in S₃ the shift gives (s,st;st) and rotates (s,t) to (t,s). Their products st and ts are different.",
+      "quantifiers": "The shift is a generator for every positive length and every vertex representative, including the empty-tail case.",
+      "scope_and_credit": "Ordinary rotation in §7 is recovered when h=1. Applying h to the departing vertex is the extra operation in the Trureturing model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When K is empty no word can carry a product proof. At length one the product test simply says that the single letter is an element of K.",
+      "clause": "full-ordered-product",
+      "conclusion": "Multiplying b₀⁻¹b₁ through bₙ₋₁⁻¹hb₀ in order telescopes to b₀⁻¹hb₀, which belongs to K by conjugation closure.",
+      "definitions": "List.prod multiplies from the displayed order. The subtype pairs the list with length and product proofs while retaining the individual letters.",
+      "dependencies": "Associativity and adjacent cancellation justify telescoping. Conjugation closure transfers membership from h to b₀⁻¹hb₀ with no letter permutation.",
+      "hypotheses": "The group law permits associative rebracketing and cancellation. The assumptions impose no commutativity, subgroup condition or requirement that 1 belong to K.",
+      "nonvacuity": "For s=(12) and t=(23), the lists (s,t) and (t,s) have unequal products st and ts, both in the three-cycle class of S₃.",
+      "quantifiers": "Each word is a list of exactly m+1 elements of G, and the same K is tested once against the product of the entire list.",
+      "scope_and_credit": "Definition 8.1 specifies the full ordered product. The frozen word type instantiates that definition at positive lengths and preserves its noncommutative order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=1 the word relation reduces to equality of the single letter. For n>1 periodic words can have fewer than n distinct rotations and still have a class.",
+      "clause": "quotient-relations",
+      "conclusion": "Translation preserves the increment list and a vertex shift rotates it, so the representative map respects both quotient relations.",
+      "definitions": "On the word subtype, IsRotated identifies precisely lists related by a cyclic shift. On vertices, Quot uses the equivalence generated by the two VertexStep constructors.",
+      "dependencies": "Rotations compose by adding shift counts modulo the length, which yields reflexivity, symmetry and transitivity. No reflection or arbitrary permutation is a generator.",
+      "hypotheses": "For an ordered word product p, shifting one place to the left gives a₁⁻¹ p a₁ in K. Thus rotation acts on the whole word carrier.",
+      "nonvacuity": "At n=2 and K the three-cycle class in S₃, (s,t) and (t,s) form one orbit, while (1,st) is a distinct orbit with the same product as (s,t).",
+      "quantifiers": "The word relation applies to all pairs of valid length-n word representatives, and both vertex generators apply to all valid vertex representatives.",
+      "scope_and_credit": "Definition 8.1 gives the cyclic word side; §7 motivates taking orbits on both sides. The pinned theorem supplies the twisted vertex generators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no tail the recursion produces the one-letter list [b₀⁻¹hb₀]. For h=1 the last increment closes the ordinary cyclic path.",
+      "clause": "representative-increments",
+      "conclusion": "The generated list is exactly (bᵢ₋₁⁻¹bᵢ) in ascending i with bₙ=hb₀, so the last output is bₙ₋₁⁻¹hb₀.",
+      "definitions": "The recursive path emits b⁻¹c for each adjacent pair, and its empty-tail case emits b⁻¹terminal. Increments passes terminal=h times first.",
+      "dependencies": "The recursive path consumes one tail vertex per interior edge and has one terminal edge. Its list order is the same order used by the product proof.",
+      "hypotheses": "The stored tail length is m and h lies in K. Telescoping and conjugation closure place the product of the m+1 generated letters in K.",
+      "nonvacuity": "At v=(1,s;st) the complete output is (s,t), because the final call emits s⁻¹(st)=t. Omitting the final call would leave only (s).",
+      "quantifiers": "For every representative v, one compares the actual ordered list of all n increments against the underlying list of a valid word.",
+      "scope_and_credit": "Equation (31) of §7 is the original increment formula. The pinned result supplies the specified extension that uses terminal hb₀ and applies the rule on every representative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one the prefix representative of (a₁) is (1;a₁). If K is empty, both quotient carriers are empty and the only equivalence is the empty map.",
+      "clause": "unique-equivalence",
+      "conclusion": "Prefixing and then taking increments gives back the list. The other composite is translation by b₀⁻¹, while any two maps satisfying the rule agree on every represented class.",
+      "definitions": "The word witness satisfies a.val=increments v before its cyclic class is taken. Equiv supplies inverse laws as well as a map.",
+      "dependencies": "Prefixing a rotated list agrees with shifting its prefix representative and then translating by a₁⁻¹. Subtype and function extensionality force uniqueness on all quotient elements.",
+      "hypotheses": "The two generating moves respect the word class. Prefix products p₀=1 and pᵢ=a₁⋯aᵢ define vertices through pₙ₋₁ with twist pₙ in K.",
+      "nonvacuity": "The two distinct S₃ classes of (s,t) and (1,st) have prefix representatives (1,s;st) and (1,1;st), so the rule fixes images even when the word side has multiple classes.",
+      "quantifiers": "There exists exactly one equivalence for each G,K,m and closure proof, and the defining equality is required for every vertex representative.",
+      "scope_and_credit": "Upstream TwistedNecklaces.result lines 289–301 is the existing theorem with the same exact-list and uniqueness predicates. It uses arbitrary groups and includes every finite instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 with K={1}, translations identify all single vertices, and the only target word is (1), giving the expected one-class bijection.",
+      "clause": "identity-product-specialization",
+      "conclusion": "Using the paper’s residue-zero vertex as b₀, the frozen increment formula specializes to §7 equation (31) and its inverse to the ordered prefixes (33)–(34).",
+      "definitions": "The twist becomes 1, translation conjugates it to 1, and the left shift appends 1 times b₀. The word condition becomes ordered product equal to 1.",
+      "dependencies": "A one-place left shift and one-place right shift generate the same rotations. With h=1 the endpoint closes and the prefix of length n equals 1 as in §7.",
+      "hypotheses": "The singleton {1} is conjugation closed because g1g⁻¹=1, and its membership witness forces h=1 for each representative.",
+      "nonvacuity": "At n=2 in S₃ with K={1}, the vertex pair (1,s) with s a transposition yields (s,s), a different cycle class from (1,1).",
+      "quantifiers": "For each finite G and each positive n, the universal statement can be instantiated at the singleton containing the identity element.",
+      "scope_and_credit": "This is an algebraic consequence of the frozen universal proposition. Grinberg and Mao proved the identity-product construction in Theorem 7.1 and its proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d23fc32c8ac1cc27c0b542a8557f03ced0eae9dd2692af034a71ad187c2808eb",
+  "repository": "lean4human/L4H-20261218-163108-AD29-GrinbergMaoTwistedHomogeneousNecklaces",
+  "reviewer_operation": "site-review-rFX5m9cPq4F5YtZsD1KC29MvPo5VNQiUTVTNN4-rhQs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ArXiv:2405.08937v4 §8 p. 24 asks for an analogue, with the ordered K-product and cyclic carrier specified by Definition 8.1 on p. 23. The §7 proof of Theorem 7.1 provides the identity-seam formula and its ordered prefix inverse. The finite positive-length frozen instance sets bₙ=hb₀, so telescoping yields b₀⁻¹hb₀ in K, changing representatives fixes or rotates the increment list, and prefix reconstruction is inverse up to translation by b₀⁻¹. Agreement on every representative forces uniqueness. At K={1} this gives the original quotient map. Section 7 supplies the motivating construction, §8 supplies the question, and the pinned Trureturing theorem supplies the existing solution. The separate §10 coprime problem 2B9D and §11 dihedral problem 9571 add no hypothesis or conclusion to the §8 target.",
+  "source_digest": "6950583b033f249125659c0a1c00b0e4261bf27aa2e73a19e466135e0a2051a3",
+  "target_id": "proposition"
+}
